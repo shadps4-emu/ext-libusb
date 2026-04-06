@@ -119,8 +119,14 @@ typedef SSIZE_T ssize_t;
  * API_EXPORTED.
  */
 // Apply __attribute__((sysv_abi)) for PS4 compatibility.
+// Pure MSVC does not support GCC attributes; ClangCL and GCC/Clang do.
+#if defined(_MSC_VER) && !defined(__clang__)
+#define LIBUSB_CALL
+#define LIBUSB_CALLV
+#else
 #define LIBUSB_CALL __attribute__((sysv_abi))
 #define LIBUSB_CALLV LIBUSB_CALL
+#endif
 
 /** \def LIBUSB_API_VERSION
  * \ingroup libusb_misc
